@@ -1,0 +1,4 @@
+interface:
+  display_name: "HyperFrames Compositing"
+  short_description: "Compose footage and graphics with HyperFrames"
+  default_prompt: "Use $video-studio:studio-composite to compose footage and graphics with HyperFrames."

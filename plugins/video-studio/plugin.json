@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "video-studio",
+  "version": "1.0.1",
+  "description": "Direct, animate, narrate and review local videos with HyperFrames, Blender and FFmpeg.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Video Studio",
+        "shortDescription": "Direct and render videos on your Mac",
+        "longDescription": "Plan a film, animate motion graphics, render Blender shots, mix voice and music, and inspect the final cut. Local Kokoro narration or explicit ElevenLabs approval. No HeyGen login.",
+        "category": "Design",
+        "brandColor": "#146253",
+        "logo": "./assets/mark.svg",
+        "defaultPrompt": [
+          "Storyboard a short film from these notes.",
+          "Make a silent product spot with Blender and animated type.",
+          "Review the timing and audio of my local draft."
+        ]
+      }
+    }
+  }
+}

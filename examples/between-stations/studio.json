@@ -1,0 +1,17 @@
+{
+  "version":1,
+  "title":"Between stations",
+  "preset":"commercial",
+  "style":"studio",
+  "size":"hd",
+  "fps":30,
+  "bpm":96,
+  "voice":{"provider":"kokoro","voice":"bf_emma"},
+  "music":{"file":"assets/sundial.wav","volume":0.27},
+  "effects":[{"scene":"tune","at":0.4,"file":"assets/click.wav","volume":0.52}],
+  "scenes":[
+    {"id":"signal","eyebrow":"FM   /   01","heading":"Between stations","narration":"Somewhere between the stations,","timing":"voice","hold":0.42,"graphic":"waves"},
+    {"id":"tune","eyebrow":"FM   /   02","heading":"Tune in.","timing":"fixed","seconds":3.5,"narration":"a familiar song finds you.","blender":{"file":"assets/radio.blend","samples":6,"motionFrames":61,"anchor":{"object":"Volume","point":[0,0,0.073],"label":"Volume"}}},
+    {"id":"object","eyebrow":"Tangerine   /   01","heading":"Pocket\nRadio","timing":"beats","beats":6,"glb":"assets/radio.glb","narration":"Pocket Radio. A little room for music."}
+  ]
+}

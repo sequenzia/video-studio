@@ -1,0 +1,4 @@
+interface:
+  display_name: "Storyboard"
+  short_description: "Turn an idea into timed shots and an animatic"
+  default_prompt: "Use $video-studio:studio-board to turn an idea into timed shots and an animatic."

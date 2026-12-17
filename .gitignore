@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+*.blend[0-9]*
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+.studio/
+.hyperframes/
+renders/

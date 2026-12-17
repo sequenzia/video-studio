@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Studio"
+  short_description: "Plan and make local videos across genres"
+  default_prompt: "Use $video-studio:video-studio to plan and make local videos across genres."

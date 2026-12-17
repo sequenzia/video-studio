@@ -1,0 +1,44 @@
+{
+  "folio": {
+    "background": "#f6f1e6",
+    "ink": "#192d2a",
+    "accent": "#a33b20",
+    "font": "Georgia",
+    "tone": "light"
+  },
+  "signal": {
+    "background": "#132131",
+    "ink": "#fbf5e8",
+    "accent": "#ffbc66",
+    "font": "Helvetica Neue",
+    "tone": "dark"
+  },
+  "field": {
+    "background": "#073d34",
+    "ink": "#f7f4db",
+    "accent": "#b7eb83",
+    "font": "Georgia",
+    "tone": "dark"
+  },
+  "cinema": {
+    "background": "#17141c",
+    "ink": "#f9ece0",
+    "accent": "#ffa784",
+    "font": "Georgia",
+    "tone": "dark"
+  },
+  "studio": {
+    "background": "#f4eee3",
+    "ink": "#1d2020",
+    "accent": "#682b0b",
+    "font": "Helvetica Neue",
+    "tone": "light"
+  },
+  "pulse": {
+    "background": "#200e37",
+    "ink": "#fcf1ea",
+    "accent": "#ff95de",
+    "font": "Helvetica Neue",
+    "tone": "dark"
+  }
+}

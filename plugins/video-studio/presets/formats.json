@@ -1,0 +1,352 @@
+{
+  "editorial": {
+    "title": "After hours",
+    "style": "folio",
+    "direction": "Build an argument around one vivid image. Pair a short opening question with a visual turn.",
+    "scenes": [
+      {
+        "id": "open",
+        "timing": "fixed",
+        "seconds": 3.2,
+        "heading": "After hours",
+        "eyebrow": "An essay in light",
+        "graphic": "orbit"
+      },
+      {
+        "id": "close",
+        "timing": "fixed",
+        "seconds": 3,
+        "heading": "Who owns the night?",
+        "eyebrow": "Chapter 01",
+        "graphic": "waves"
+      }
+    ],
+    "size": "wide",
+    "bpm": 120
+  },
+  "research": {
+    "title": "Reading the numbers",
+    "style": "signal",
+    "direction": "Document sources and state what the evidence cannot distinguish. The included figures are illustrative.",
+    "scenes": [
+      {
+        "id": "question",
+        "timing": "voice",
+        "heading": "80% → 84%",
+        "eyebrow": "Illustrative data",
+        "narration": "Suppose accuracy rises from eighty to eighty-four percent. How big is the improvement?",
+        "graphic": "grid",
+        "subhead": "100 questions"
+      },
+      {
+        "id": "absolute",
+        "timing": "voice",
+        "heading": "4 points",
+        "eyebrow": "Absolute change",
+        "narration": "Four more answers were correct out of a hundred. That is four percentage points.",
+        "graphic": "grid",
+        "subhead": "84% − 80%"
+      },
+      {
+        "id": "relative",
+        "timing": "voice",
+        "heading": "5%",
+        "eyebrow": "Relative change",
+        "narration": "Divide four by the original eighty. That is a five percent relative increase.",
+        "graphic": "grid",
+        "subhead": "4 ÷ 80 × 100%"
+      }
+    ],
+    "size": "wide",
+    "bpm": 120
+  },
+  "product": {
+    "title": "Pocket Radio",
+    "style": "studio",
+    "direction": "Let material and shape carry the shot. Change the callout without rerendering the product.",
+    "scenes": [
+      {
+        "id": "turn",
+        "timing": "fixed",
+        "seconds": 3.2,
+        "heading": "Pocket\nRadio",
+        "eyebrow": "Form study   /   01",
+        "subhead": "Tangerine",
+        "blender": {
+          "file": "assets/radio.blend",
+          "first": 1,
+          "engine": "cycles",
+          "samples": 6,
+          "anchor": {
+            "object": "Volume",
+            "point": [
+              0,
+              0,
+              0.073
+            ],
+            "label": "Volume"
+          },
+          "motionFrames": 61
+        }
+      }
+    ],
+    "size": "hd",
+    "bpm": 120
+  },
+  "model": {
+    "title": "Studio Objects",
+    "style": "signal",
+    "direction": "Inspect a local model in Three.js with a seekable camera move. Compare this with product for a Cycles treatment.",
+    "scenes": [
+      {
+        "id": "model",
+        "timing": "fixed",
+        "seconds": 4.5,
+        "heading": "Pocket\nRadio",
+        "eyebrow": "Studio objects",
+        "glb": "assets/radio.glb",
+        "subhead": "Model study"
+      }
+    ],
+    "size": "hd",
+    "bpm": 120
+  },
+  "documentary": {
+    "title": "The hours before dawn",
+    "style": "cinema",
+    "direction": "Use original footage and natural sound. Separate testimony from inference.",
+    "scenes": [
+      {
+        "id": "dawn",
+        "timing": "voice",
+        "heading": "Before dawn",
+        "eyebrow": "A short documentary",
+        "narration": "Before the first train, there is a moment when the city belongs to the birds.",
+        "graphic": "waves"
+      }
+    ],
+    "size": "wide",
+    "bpm": 120
+  },
+  "explainer": {
+    "title": "A slower clock",
+    "style": "signal",
+    "direction": "Show one cause, one visible change and the consequence.",
+    "scenes": [
+      {
+        "id": "clock",
+        "timing": "voice",
+        "heading": "Slow motion",
+        "eyebrow": "Inside a frame",
+        "narration": "Record sixty frames in a second. Play them at thirty, and a single second becomes two.",
+        "graphic": "bars",
+        "subhead": "60 fps → 30 fps"
+      }
+    ],
+    "size": "wide",
+    "bpm": 120
+  },
+  "commercial": {
+    "title": "First light",
+    "style": "studio",
+    "direction": "Set a strong visual hook. Reveal one benefit and finish on the brand.",
+    "scenes": [
+      {
+        "id": "open",
+        "timing": "fixed",
+        "seconds": 2,
+        "heading": "First light",
+        "eyebrow": "Morning collection",
+        "graphic": "orbit"
+      },
+      {
+        "id": "end",
+        "timing": "fixed",
+        "seconds": 2,
+        "heading": "Wake softly.",
+        "eyebrow": "A quieter start",
+        "graphic": "waves"
+      }
+    ],
+    "size": "wide",
+    "bpm": 120
+  },
+  "educational": {
+    "title": "Counting in fours",
+    "style": "field",
+    "direction": "Offer a prediction before the answer and leave a pause for reflection.",
+    "scenes": [
+      {
+        "id": "ask",
+        "timing": "voice",
+        "heading": "Four by four",
+        "eyebrow": "A small puzzle",
+        "narration": "If four rows each contain four tiles, how many tiles do you see?",
+        "graphic": "bars"
+      },
+      {
+        "id": "answer",
+        "timing": "fixed",
+        "seconds": 2.5,
+        "heading": "Sixteen",
+        "eyebrow": "4 × 4",
+        "graphic": "bars"
+      }
+    ],
+    "size": "wide",
+    "bpm": 120
+  },
+  "social": {
+    "title": "One more beat",
+    "style": "pulse",
+    "direction": "Keep titles short and center-safe. Set the BPM to match your track.",
+    "scenes": [
+      {
+        "id": "one",
+        "timing": "beats",
+        "beats": 4,
+        "heading": "One more",
+        "eyebrow": "Loop 01",
+        "graphic": "orbit"
+      },
+      {
+        "id": "two",
+        "timing": "beats",
+        "beats": 4,
+        "heading": "Beat.",
+        "eyebrow": "Loop 02",
+        "graphic": "waves"
+      }
+    ],
+    "size": "vertical",
+    "bpm": 120
+  },
+  "music": {
+    "title": "Night signal",
+    "style": "pulse",
+    "direction": "Add a local track as music.file and set bpm. Land each change on a phrase boundary.",
+    "scenes": [
+      {
+        "id": "entry",
+        "timing": "beats",
+        "beats": 8,
+        "heading": "Night signal",
+        "eyebrow": "Side A",
+        "graphic": "waves"
+      },
+      {
+        "id": "break",
+        "timing": "beats",
+        "beats": 8,
+        "heading": "Echo",
+        "eyebrow": "Side B",
+        "graphic": "bars"
+      }
+    ],
+    "size": "wide",
+    "bpm": 110
+  },
+  "art": {
+    "title": "Orbits",
+    "style": "cinema",
+    "direction": "Explore texture and negative space without a voiceover.",
+    "scenes": [
+      {
+        "id": "study",
+        "timing": "fixed",
+        "seconds": 6,
+        "heading": "",
+        "eyebrow": "",
+        "graphic": "orbit",
+        "layout": "clean"
+      }
+    ],
+    "size": "square",
+    "bpm": 120
+  },
+  "narrative": {
+    "title": "A small distance",
+    "style": "cinema",
+    "direction": "Use a recurring object. Establish a want, a turn and a new state.",
+    "scenes": [
+      {
+        "id": "letter",
+        "timing": "voice",
+        "heading": "The last letter",
+        "eyebrow": "Scene one",
+        "narration": "A letter landed on the doorstep, thirteen years late.",
+        "graphic": "orbit"
+      },
+      {
+        "id": "reply",
+        "timing": "voice",
+        "heading": "A reply",
+        "eyebrow": "Scene two",
+        "narration": "She knew the handwriting. It was her own.",
+        "graphic": "waves"
+      }
+    ],
+    "size": "wide",
+    "bpm": 120
+  },
+  "cinematic": {
+    "title": "Penumbra",
+    "style": "cinema",
+    "direction": "Hold a wide establishing composition. Reveal the subject through light.",
+    "scenes": [
+      {
+        "id": "sky",
+        "timing": "fixed",
+        "seconds": 5,
+        "heading": "Penumbra",
+        "eyebrow": "A study in shadow",
+        "graphic": "orbit"
+      }
+    ],
+    "size": "wide",
+    "bpm": 120
+  },
+  "software": {
+    "title": "Replay",
+    "style": "signal",
+    "direction": "Replace the second scene with a local screen recording using clip timing. Match narration to visible actions.",
+    "scenes": [
+      {
+        "id": "hook",
+        "timing": "fixed",
+        "seconds": 2.5,
+        "heading": "Instant replay",
+        "eyebrow": "Workflow",
+        "graphic": "bars"
+      },
+      {
+        "id": "step",
+        "timing": "fixed",
+        "seconds": 3,
+        "heading": "Choose a moment",
+        "eyebrow": "Step 01",
+        "graphic": "waves"
+      }
+    ],
+    "size": "wide",
+    "bpm": 120
+  },
+  "data": {
+    "title": "Small differences",
+    "style": "field",
+    "direction": "Use an honest baseline, units and denominator. Replace example data and verify the graphic against source values.",
+    "scenes": [
+      {
+        "id": "base",
+        "timing": "fixed",
+        "seconds": 4,
+        "heading": "84 of 100",
+        "eyebrow": "Illustrative data",
+        "graphic": "grid",
+        "subhead": "80 original   +   4 new"
+      }
+    ],
+    "size": "wide",
+    "bpm": 120
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion Design"
+  short_description: "Animate type, diagrams and local Three.js models"
+  default_prompt: "Use $video-studio:studio-motion to animate type, diagrams and local Three.js models."

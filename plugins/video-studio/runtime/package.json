@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "gsap": "3.13.0",
+    "hyperframes": "0.10.46",
+    "three": "0.180.0"
+  },
+  "name": "video-studio-runtime",
+  "private": true,
+  "optionalDependencies": {
+    "@ffmpeg-installer/darwin-arm64": "4.1.5",
+    "@ffprobe-installer/darwin-arm64": "5.0.1"
+  }
+}

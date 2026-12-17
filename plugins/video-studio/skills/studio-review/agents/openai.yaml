@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Review"
+  short_description: "Check exported frames, timing and sound locally"
+  default_prompt: "Use $video-studio:studio-review to check exported frames, timing and sound locally."

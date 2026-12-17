@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creative Direction"
+  short_description: "Develop a concept, script and visual language"
+  default_prompt: "Use $video-studio:studio-direction to develop a concept, script and visual language."

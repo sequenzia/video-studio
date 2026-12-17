@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Shots"
+  short_description: "Render and track original 3D shots in Blender"
+  default_prompt: "Use $video-studio:studio-blender to render and track original 3D shots in Blender."
