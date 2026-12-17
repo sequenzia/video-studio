@@ -4,7 +4,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 import bpy, json, sys
 job_path = Path(sys.argv[sys.argv.index("--") + 1])
-job = json.loads(job_path.read_text())
+job = json.loads(job_path.read_text(encoding="utf-8"))
 scene = bpy.context.scene
 if not scene.camera:
     raise ValueError("The active Blender scene needs a camera")

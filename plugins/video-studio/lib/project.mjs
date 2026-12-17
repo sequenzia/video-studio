@@ -86,6 +86,16 @@ export function init(name, o) {
       ' fps',
   );
 }
+export function blenderDevice(b, platform = process.platform) {
+  const device = b.device ?? 'cpu';
+  check(['cpu', 'metal'].includes(device), 'Choose CPU or Metal.');
+  if (device === 'metal')
+    check(
+      platform === 'darwin' && (b.engine ?? 'cycles') === 'cycles',
+      'Metal requires Cycles on macOS. Set blender.device to "cpu" or omit it.',
+    );
+  return device;
+}
 export function validate(p) {
   check(
     p?.version === 1 && Array.isArray(p.scenes) && p.scenes.length,
@@ -176,8 +186,7 @@ export function validate(p) {
           Number.isInteger(b.motionFrames) && b.motionFrames > 0,
           'motionFrames must be positive.',
         );
-      if (b.device !== undefined)
-        check(['cpu', 'metal'].includes(b.device), 'Choose CPU or Metal.');
+      blenderDevice(b);
       if (b.anchor)
         check(
           b.anchor.object &&

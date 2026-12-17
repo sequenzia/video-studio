@@ -1,0 +1,63 @@
+name: Video Studio
+
+on:
+  push:
+    paths:
+      - 'plugins/video-studio/**'
+      - '.github/workflows/video-studio.yml'
+  pull_request:
+    paths:
+      - 'plugins/video-studio/**'
+      - '.github/workflows/video-studio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: plugins/video-studio
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: false
+      - name: Install FFmpeg and FFprobe on Windows
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg --yes --no-progress
+      - name: Set up private runtime
+        run: node bin/setup.mjs
+      - name: Repeat setup on Windows
+        if: runner.os == 'Windows'
+        run: node bin/setup.mjs
+      - name: Repeat setup through the macOS wrapper
+        if: runner.os == 'macOS'
+        run: bash bin/setup.sh
+      - run: node bin/studio.mjs doctor
+      - run: node --test tests/platform.test.mjs tests/workflow.test.mjs
+      - name: Check, capture stills and verify a 186-frame draft
+        run: node tests/smoke.mjs
+      - name: Verify local Kokoro speech, caching and captions on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: node tests/smoke.mjs --kokoro
+      - name: Verify a custom Windows runtime path
+        if: runner.os == 'Windows'
+        env:
+          VIDEO_STUDIO_HOME: ${{ runner.temp }}\Studio & tools
+        run: |
+          node bin/setup.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node bin/studio.mjs doctor

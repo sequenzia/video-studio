@@ -115,7 +115,7 @@ async function main([cmd, ...args]) {
   current();
   if (cmd === 'check') return hf(['check'], 'video');
   if (cmd === 'stills') return frames();
-  return hf(['preview', '--no-open'], 'video');
+  return hf(['preview', '--foreground', '--no-open'], 'video');
 }
 main(process.argv.slice(2)).catch((e) => {
   console.error(e.message);

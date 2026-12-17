@@ -34,7 +34,8 @@ function credential() {
     }
   }
   fail(
-    'No ElevenLabs credential. Use a scoped Keychain item or a process-only ELEVENLABS_API_KEY.',
+    'No ElevenLabs credential. Use a process-only ELEVENLABS_API_KEY' +
+      (process.platform === 'darwin' ? ' or a scoped Keychain item.' : '.'),
   );
 }
 export function profile(p, o = {}) {

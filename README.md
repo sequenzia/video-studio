@@ -1,6 +1,6 @@
 # Video Studio
 
-[Video Studio](plugins/video-studio/README.md) is a Codex plugin that turns scripts, footage and 3D scenes into editable videos on your Mac.
+[Video Studio](plugins/video-studio/README.md) is a Codex plugin that turns scripts, footage and 3D scenes into editable videos on your computer.
 
 [![Watch Video Studio turn a prompt into a 3D pocket synth ad on YouTube](examples/video-studio-promo/poster.jpg)](https://youtu.be/4yoQ8oDq1EE)
 
@@ -21,7 +21,9 @@ Open a new Codex thread, choose **Video Studio** from the skills picker and send
 
 The CLI installs the plugin. The first setup separately downloads its rendering dependencies. Restart the desktop app if the skills picker has not refreshed. To verify registration, run `codex plugin list --marketplace sequenzia --json`.
 
-**Requirements** — Tested on Apple Silicon macOS with Codex CLI 0.178.0. Install Node.js 22.19 or newer, npm, uv and Google Chrome. Blender is optional for 3D scene renders. HyperFrames, Three.js, Kokoro and FFmpeg support are included in the runtime setup.
+**Requirements** — Tested on Apple Silicon macOS with Codex CLI 0.178.0. Install Node.js 22.19 or newer, npm, uv and Google Chrome. Setup installs HyperFrames, Three.js and Kokoro, with fallback FFmpeg tools on Apple Silicon. Blender is optional for shots made from Blender scenes.
+
+**Windows 11 x64** — The checkout has an experimental [PowerShell workflow](plugins/video-studio/README.md#windows-11-x64). It requires FFmpeg with libx264 and FFprobe on PATH. Native Windows rendering and installation from a fresh Codex thread still need verification.
 
 **Privacy and cost** — Rendering stays local and needs no HeyGen account. Codex uses your selected model for authoring. Kokoro runs locally after the model download. Optional ElevenLabs narration sends the approved script to ElevenLabs and may use credits. Full-video review with an upload-capable tool requires separate permission.
 
