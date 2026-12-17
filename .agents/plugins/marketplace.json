@@ -1,6 +1,6 @@
 {
   "name": "sequenzia",
-  "interface": { "displayName": "Sequenzia Plugins" },
+  "interface": { "displayName": "Video Studio" },
   "plugins": [
     {
       "name": "video-studio",

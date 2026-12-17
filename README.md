@@ -1,6 +1,6 @@
-# Sequenzia Plugins
+# Video Studio
 
-A GitHub marketplace for Codex. Its first plugin, [Video Studio](plugins/video-studio/README.md), turns scripts, footage and 3D scenes into editable videos on your Mac.
+[Video Studio](plugins/video-studio/README.md) is a Codex plugin that turns scripts, footage and 3D scenes into editable videos on your Mac.
 
 [![Three shots from Between stations, a short product film featuring an orange radio](examples/between-stations/frames.jpg)](examples/between-stations/)
 
@@ -9,7 +9,7 @@ A GitHub marketplace for Codex. Its first plugin, [Video Studio](plugins/video-s
 Use a current Codex CLI with `codex plugin` support. Run these commands once.
 
 ```bash
-codex plugin marketplace add sequenzia/plugins
+codex plugin marketplace add sequenzia/video-studio
 codex plugin add video-studio@sequenzia
 ```
 
