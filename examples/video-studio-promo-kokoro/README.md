@@ -1,14 +1,6 @@
-# Video Studio promo · Hope
+# Video Studio promo · Kokoro
 
-The Hope edition pairs the Echo in Cobalt visuals with ElevenLabs v4 narration. It contains the 40-second Video Studio promo and its embedded six-second PULSE commercial. See [the creative brief](brief.md) for the shot and sound map.
-
-## Narration
-
-The twelve recordings use **Hope – Nonchalant Host**, voice ID `xGUHhh2nTjMT9ipYdJSa`, on `eleven_v4`. The [spoken script](narration.md) and [original generation settings](elevenlabs.json) document the takes. For normal builds [studio.json](studio.json) plays the leveled recordings locally. A provider of “none” in the build report means there is no synthesis step.
-
-The optional [mastering script](master_voice.py) reads the cached originals listed in review/raw-lines.txt. It levels the clips, removes 147 ms of trailing silence from “Cue the beat”, rebuilds the voice waveform and writes a time-aligned narration stem. The speaking speed is unchanged. Running it overwrites studio.json from elevenlabs.json. Use a copy if you have other changes.
-
-The original narration is included for private editing. No key or authorization code is stored here. A new voice generation requires a fresh plan and separate approval.
+This version of the [Video Studio promo](../video-studio-promo/) uses Kokoro’s Heart voice to generate narration locally. It includes the same 40-second film and six-second PULSE commercial. See [the creative brief](brief.md) for the shot and sound map.
 
 ## Revise the film
 
@@ -31,7 +23,7 @@ node "$VS" stills
 node "$VS" render delivery
 ```
 
-The master uses Cycles with Metal. On a Mac without Metal support, change each Blender device field to `cpu` in studio.json. The working project and the source ZIP keep the reusable Blender clips and original ElevenLabs WAV files in .studio. The finished takes live in assets/hope. The ZIP omits the large individual frame files. A change to Blender or the render settings can trigger a fresh render. The output movie goes to renders and the caption file goes to review/captions.srt.
+The master uses Cycles with Metal. On a Mac without Metal support, change each Blender device field to `cpu` in studio.json. The working project and the source ZIP keep reusable movie clips and narration in .studio. The ZIP omits the large individual frame files. A change to Blender or the render settings can trigger a fresh render. The output movie goes to renders and the caption file goes to review/captions.srt.
 
 The optional source generators [synth.py](synth.py) and [score.py](score.py) overwrite the corresponding assets. Use them in a copy when re-creating the original scene or score. The Blender generator uses the background Python environment in Blender 5.3.1. The score uses NumPy and SoundFile from the Video Studio runtime.
 

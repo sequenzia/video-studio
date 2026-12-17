@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "title": "Video Studio  /  What does a beat look like?",
+  "title": "Video Studio  /  Hope",
   "preset": "commercial",
   "style": "studio",
   "size": "wide",
   "fps": 30,
   "bpm": 120,
   "voice": {
-    "provider": "kokoro",
-    "voice": "af_heart",
-    "speed": 0.97
+    "provider": "elevenlabs",
+    "voice": "xGUHhh2nTjMT9ipYdJSa",
+    "model": "eleven_v4"
   },
   "scenes": [
     {
@@ -18,14 +18,15 @@
       "beats": 4,
       "layout": "clean",
       "heading": "What does a beat look like?",
-      "narration": "What does a beat look like?",
       "blender": {
         "file": "assets/pulse.blend",
         "engine": "cycles",
         "device": "metal",
         "samples": 10,
         "first": 1
-      }
+      },
+      "caption": "What does a beat look like?",
+      "audio": "assets/hope/play.wav"
     },
     {
       "id": "brand",
@@ -33,7 +34,8 @@
       "beats": 6,
       "layout": "clean",
       "heading": "Video Studio",
-      "narration": "Let's make a launch film with Video Studio."
+      "caption": "Let's make a launch film with Video Studio.",
+      "audio": "assets/hope/brand.wav"
     },
     {
       "id": "prompt",
@@ -41,7 +43,8 @@
       "beats": 8,
       "layout": "clean",
       "heading": "Make a launch film for a pocket synth. Cut it to the beat.",
-      "narration": "In Codex, describe what you want to see."
+      "caption": "In Codex, describe what you want to see.",
+      "audio": "assets/hope/prompt.wav"
     },
     {
       "id": "board",
@@ -49,7 +52,8 @@
       "beats": 6,
       "layout": "clean",
       "heading": "Storyboard",
-      "narration": "Turn that brief into a storyboard."
+      "caption": "Turn that brief into a storyboard.",
+      "audio": "assets/hope/board.wav"
     },
     {
       "id": "orbit",
@@ -57,14 +61,15 @@
       "beats": 7,
       "layout": "clean",
       "heading": "Blender  /  Camera move",
-      "narration": "Bring the synth to life in Blender.",
       "blender": {
         "file": "assets/pulse.blend",
         "engine": "cycles",
         "device": "metal",
         "samples": 10,
         "first": 61
-      }
+      },
+      "caption": "Bring the synth to life in Blender.",
+      "audio": "assets/hope/orbit.wav"
     },
     {
       "id": "pin",
@@ -72,7 +77,6 @@
       "beats": 5,
       "layout": "clean",
       "heading": "Filter  /  Tracked label",
-      "narration": "Pin a label to a moving dial.",
       "blender": {
         "file": "assets/pulse.blend",
         "engine": "cycles",
@@ -88,7 +92,9 @@
           ],
           "label": "Filter"
         }
-      }
+      },
+      "caption": "Pin a label to a moving dial.",
+      "audio": "assets/hope/pin.wav"
     },
     {
       "id": "type",
@@ -96,15 +102,17 @@
       "beats": 4,
       "layout": "clean",
       "heading": "Kinetic type",
-      "narration": "Set the type in motion."
+      "caption": "Set the type in motion.",
+      "audio": "assets/hope/type.wav"
     },
     {
       "id": "voice",
       "timing": "beats",
       "beats": 6,
       "layout": "clean",
-      "heading": "Local voiceover  /  Kokoro",
-      "narration": "Add a voice. You're hearing mine."
+      "heading": "ElevenLabs v4  /  Hope",
+      "caption": "Add a voice. You're hearing mine.",
+      "audio": "assets/hope/voice.wav"
     },
     {
       "id": "cue",
@@ -112,7 +120,8 @@
       "beats": 2,
       "layout": "clean",
       "heading": "Cue the beat",
-      "narration": "Cue the beat."
+      "caption": "Cue the beat.",
+      "audio": "assets/hope/cue.wav"
     },
     {
       "id": "drop",
@@ -162,7 +171,6 @@
       "beats": 8,
       "layout": "clean",
       "heading": "Change the title",
-      "narration": "Want a new title? Reuse the same three-D shot.",
       "caption": "Want a new title? Reuse the same 3D shot.",
       "blender": {
         "file": "assets/pulse.blend",
@@ -171,7 +179,8 @@
         "samples": 10,
         "first": 346,
         "motionFrames": 75
-      }
+      },
+      "audio": "assets/hope/edit.wav"
     },
     {
       "id": "export",
@@ -179,7 +188,8 @@
       "beats": 6,
       "layout": "clean",
       "heading": "Export locally",
-      "narration": "Render on your Mac. Keep the source files."
+      "caption": "Render on your Mac. Keep the source files.",
+      "audio": "assets/hope/export.wav"
     },
     {
       "id": "close",
@@ -187,7 +197,8 @@
       "beats": 6,
       "layout": "clean",
       "heading": "Video Studio for Codex",
-      "narration": "Video Studio for Codex."
+      "caption": "Video Studio for Codex.",
+      "audio": "assets/hope/close.wav"
     }
   ],
   "music": {

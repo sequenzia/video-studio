@@ -2,9 +2,9 @@
 
 [Video Studio](plugins/video-studio/README.md) is a Codex plugin that turns scripts, footage and 3D scenes into editable videos on your Mac.
 
-[![Watch Video Studio turn a prompt into a 3D pocket synth ad on YouTube](examples/video-studio-promo-hope/poster.jpg)](https://youtu.be/4yoQ8oDq1EE)
+[![Watch Video Studio turn a prompt into a 3D pocket synth ad on YouTube](examples/video-studio-promo/poster.jpg)](https://youtu.be/4yoQ8oDq1EE)
 
-**[Watch the 40-second demo on YouTube](https://youtu.be/4yoQ8oDq1EE)** · [Explore the editable Hope project](examples/video-studio-promo-hope/)
+**[Watch the 40-second demo on YouTube](https://youtu.be/4yoQ8oDq1EE)** · [Explore the editable project](examples/video-studio-promo/)
 
 ## Install Video Studio
 

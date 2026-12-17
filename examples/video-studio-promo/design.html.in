@@ -30,7 +30,7 @@ const navy='#050E30',ink='#020928',royal='#081963',cobalt='#122CD0',iris='#496FF
 const blue='#0BCAFF',cyan='#66F1FE',ice='#B5FFFF',paper='#F6FBFF';
 const repoURL='https://github.com/sequenzia/video-studio';
 const mono='Menlo, monospace',sans='"Helvetica Neue", Arial, sans-serif',heavy='"Arial Black", "Helvetica Neue", sans-serif',narrow='"Avenir Next Condensed", Impact, sans-serif';
-const peaks=[2, 2, 3, 3, 62, 80, 61, 63, 52, 52, 55, 56, 60, 65, 61, 34, 38, 68, 70, 68, 56, 38, 33, 29, 22, 25, 19, 19, 49, 65, 68, 62, 58, 56, 57, 60, 59, 61, 56, 50, 57, 42, 47, 33, 34, 32, 29, 22, 33, 42, 45, 55, 57, 54, 64, 46, 60, 44, 49, 39, 28, 20, 14, 6, 4, 3, 2, 3, 3, 4, 10, 36, 43, 53, 57, 55, 48, 41, 32, 28, 28, 27, 29, 32, 25, 42, 58, 59, 61, 58, 56, 53, 52, 51, 53, 52, 54, 55, 53, 47, 44, 44, 43, 45, 44, 45, 48, 48, 49, 50, 63, 56, 53, 51, 45, 41, 39, 40, 37, 46, 44, 34, 44, 32, 35, 37, 38, 21, 37, 31, 24, 21, 30, 12, 27, 25, 17, 13, 9, 8, 4, 3, 3, 3, 2, 3, 3, 2, 2, 1, 1];
+const peaks=[1, 1, 1, 1, 9, 30, 74, 64, 62, 61, 55, 55, 61, 59, 59, 38, 26, 54, 56, 55, 53, 46, 34, 29, 24, 18, 15, 29, 43, 46, 48, 48, 49, 49, 48, 52, 48, 47, 38, 32, 48, 41, 31, 26, 14, 18, 15, 21, 20, 17, 19, 15, 17, 16, 13, 15, 14, 13, 14, 13, 12, 7, 5, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 5, 15, 24, 28, 45, 57, 62, 58, 57, 57, 41, 23, 20, 21, 34, 46, 58, 61, 61, 64, 67, 67, 64, 63, 57, 51, 37, 34, 33, 34, 36, 40, 40, 54, 51, 50, 46, 47, 48, 43, 42, 53, 53, 47, 36, 33, 27, 29, 38, 17, 33, 30, 29, 25, 22, 18, 15, 12, 10, 8, 5, 4, 2, 2, 2, 1, 1, 1, 1, 1];
 const sat=x=>min(1,max(0,x)),lerp=(a,b,x)=>a+(b-a)*x,E=x=>1-(1-sat(x))**4,io=x=>sat(x)**2*(3-2*sat(x)),out=(x,a,d=.45)=>E((x-a)/d),sm=(x,a,d=.4)=>io((x-a)/d),kick=t=>Math.exp(-10*(t-floor(t*2)/2));
 const fract=x=>x-floor(x),noise=x=>fract(sin(x*1.743+15.127)*83433.128),pop=x=>1-(1-sat(x))**3*cos(sat(x)*4.6);
 let c;
@@ -331,11 +331,12 @@ function typeShot(t){
  util('120 BPM',1801,965,29,paper,'right',700);
  fanWipe(t,2,navy)
 }
+const voiceDuration=2.32;
 function voiceShot(t){
  bg(navy);
- const passed=sat(t/1.81333),p=fract(2*t);
+ const passed=sat(t/voiceDuration);
  let rise=out(t,-.03,.41);
- label('KOKORO   /   HEART',103,139);
+ label('ELEVENLABS V4   /   VOICEOVER',103,139);
  at(1740,121,0,1,()=>{circle(-98,0,10,blue);util('VOX 01',-67,10,28,cyan)});
  const w=11.25;
  for(let k=0;k<peaks.length;k++){
@@ -344,15 +345,15 @@ function voiceShot(t){
  let r=max(5,(a*2.14+6)*gain*pop((t+.21-.34*u)/.47));
  rect(x,444-r,w*.69,2*r,u<passed?cyan:'#24448E',4)
  }
- if(t<1.82){
+ if(t<voiceDuration){
  let x=114+150*w*passed;
  line(x,216,x,658,paper,4);path([[x-14,216],[x,236],[x+14,216]],paper,0,true)
  }
  at(960,886,0,.85+.15*rise,()=>{
- text('Local voiceover.',0,0,182,paper,'center',700,-.046)
+ text('Meet Hope.',0,0,182,paper,'center',700,-.046)
  });
- if(t>1.82)alpha(out(t,1.82,.29),()=>{
- let k=out(t,1.82,.67);
+ if(t>voiceDuration)alpha(out(t,voiceDuration,.29),()=>{
+ let k=out(t,voiceDuration,.67);
  for(let i=0;i<11;i++){
  let pt=[];for(let j=0;j<242;j++)pt.push([111+j*7,444+(13*i+23)*cos(j*.074+t*8+i*.28)*sin(j*pi/241)*k]);
  path(pt,i%3===0?paper:iris,3)
@@ -360,7 +361,7 @@ function voiceShot(t){
 }
 function cue(t){
  bg(navy);
- let a=floor(t*3),q=fract(t*3);
+ const stops=[0, .30, .50, 1],a=t<stops[1]?0:t<stops[2]?1:2,q=(t-stops[a])/(stops[a+1]-stops[a]);
  let x=[cyan,paper,cobalt][a]||cobalt;
  circle(960,540,439+13*(1-q),x);
  for(let k=0;k<96;k++){
