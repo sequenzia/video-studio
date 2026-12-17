@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { resolve, join } from 'node:path';
 import {
-  blender,
+  blenderPath,
   root,
   digest,
   check,
@@ -13,9 +13,11 @@ import {
   json,
   probe,
 } from './system.mjs';
+import { blenderDevice } from './project.mjs';
+
 export function shot(s, tl, deps) {
   const b = s.blender;
-  check(fs.existsSync(blender), 'Install Blender or set VIDEO_STUDIO_BLENDER.');
+  const blender = blenderPath();
   const script = join(root, 'bin/shot.py');
   const opts = {
     first: b.first ?? 1,
@@ -24,19 +26,15 @@ export function shot(s, tl, deps) {
     fps: tl.fps,
     samples: b.samples ?? 24,
     engine: b.engine ?? 'cycles',
-    device: b.device ?? 'cpu',
+    device: blenderDevice(b),
     anchor: b.anchor
       ? { object: b.anchor.object, point: b.anchor.point }
       : undefined,
   };
-  check(
-    ['cpu', 'metal'].includes(opts.device),
-    'Blender device must be cpu or metal.',
-  );
   const version = run(blender, ['--version'], {
     capture: true,
     quiet: true,
-  }).split('\n')[0];
+  }).split(/\r?\n/)[0];
   const stamp = hash([
     opts,
     version,

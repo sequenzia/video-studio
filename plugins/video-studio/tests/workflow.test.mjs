@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
 import {
@@ -12,6 +13,7 @@ import {
   captions,
 } from '../lib/project.mjs';
 import { build, current } from '../lib/compose.mjs';
+import { review } from '../lib/review.mjs';
 import { voicePlan, voices } from '../lib/voice.mjs';
 import {
   write,
@@ -25,7 +27,7 @@ import {
   lock,
 } from '../lib/system.mjs';
 
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'vs-test-'));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'Video Studio tests '));
 const initial = process.cwd();
 process.chdir(temp);
 test.after(() => {
@@ -217,4 +219,51 @@ test('clip trims, music, effects, local speech and overrun guard', async () => {
   assert.match(read('video/index.html'), /audio-fx-0/);
   p.scenes[0].audio = 'assets/music.wav';
   assert.throws(() => schedule(p), /Speech runs past/);
+});
+test('audio review decodes a file with spaces and shell punctuation', () => {
+  go('software');
+  const file = 'renders/Media & sound (draft).mp4';
+  encode(
+    '-i',
+    'assets/movie.mp4',
+    '-i',
+    'assets/music.wav',
+    '-c:v',
+    'copy',
+    '-c:a',
+    'aac',
+    '-shortest',
+    file,
+  );
+  const report = review(file);
+  assert.ok(report.audio);
+  assert.ok(Number(report.levels.peakDb) < 0);
+  assert.ok(Number(report.levels.meanDb) > -60);
+});
+test('the model preset bundles Three.js and stages the local GLB', async () => {
+  go('model');
+  folders();
+  const summary = await build();
+  assert.equal(summary.shots[0].engine, 'three');
+  assert.match(read('video/index.html'), /media\/[a-f0-9]{64}\.glb/);
+  assert.ok(fs.statSync('video/media/three.min.js').size > 0);
+});
+test('invalid Blender blocks only Blender builds and bad Chrome paths never fall back', () => {
+  const studio = (project, cmd) =>
+    spawnSync(process.execPath, [path.join(root, 'bin/studio.mjs'), cmd], {
+      cwd: path.join(temp, project),
+      env: {
+        ...process.env,
+        VIDEO_STUDIO_BLENDER: path.join(temp, 'Missing Blender.exe'),
+        VIDEO_STUDIO_BROWSER: path.join(temp, 'Missing Chrome.exe'),
+      },
+      encoding: 'utf8',
+    });
+  const product = studio('product', 'build');
+  assert.equal(product.status, 1);
+  assert.match(product.stderr, /VIDEO_STUDIO_BLENDER.*Missing Blender/);
+  assert.equal(studio('model', 'build').status, 0);
+  const chrome = studio('model', 'check');
+  assert.equal(chrome.status, 1);
+  assert.match(chrome.stderr, /VIDEO_STUDIO_BROWSER.*Missing Chrome/);
 });

@@ -13,9 +13,11 @@ Resolve the installed plugin root two levels above this skill, set VS to its abs
 - Never infer permission for paid narration from a request for high quality. Use Kokoro when narration is requested without a provider. Use silence, music or existing footage when those fit the brief. For ElevenLabs consult [audio](../studio-audio/SKILL.md) first. Do not send drafts to Video Understanding unless the user authorizes upload.
 - Keep credentials and private source notes out of the served video directory. Leave application settings, other skills and project dependencies alone.
 
-## First run on a new Mac
+## First run
 
-On a request that needs video tools, run `node "$VS" doctor` from a working directory. If the runtime is missing, use the installed plugin's `bin/setup.sh`. With permission to download dependencies, run `bash "$(dirname "$VS")/setup.sh"` once and repeat the check. Installation uses Node 22.19+, npm, uv and Chrome. The first local narration downloads about 340 MB of Kokoro models. Blender is optional unless rendering a .blend scene. No dependencies are needed to draft a script in chat. Do not run setup on every request.
+On a request that needs video tools, run `node "$VS" doctor`. If the runtime is missing and downloads are authorized, run the installed plugin's `bin/setup.mjs` once and repeat the check. In PowerShell use `node (Join-Path (Split-Path -Parent $VS) 'setup.mjs')`. In a macOS shell use `node "$(dirname "$VS")/setup.mjs"`. Installation uses Node 22.19+, npm, uv and Chrome. The first local narration downloads about 340 MB of Kokoro models. Blender is optional unless rendering a .blend scene. No dependencies are needed to draft a script in chat. Do not run setup on every request.
+
+Windows 11 x64 is experimental. Use native PowerShell and require FFmpeg with libx264 and FFprobe on PATH. Use Cycles CPU for Blender shots. If a project requests Metal, explain the incompatibility and use a working copy for CPU changes. Check line breaks and label positions with the available fonts. On Windows, optional ElevenLabs access uses a process-only `ELEVENLABS_API_KEY`.
 
 ## Direct
 

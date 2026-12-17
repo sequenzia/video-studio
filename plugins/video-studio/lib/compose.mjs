@@ -1,12 +1,15 @@
 import fs from 'node:fs';
 import { join, extname } from 'node:path';
 import {
+  R,
+  run,
   root,
   read,
   json,
   write,
   digest,
   vendor,
+  blenderPath,
   guardGenerated,
   check,
   fail,
@@ -14,7 +17,6 @@ import {
 import { schedule, styles, captions, project } from './project.mjs';
 import { voicePlan, voices } from './voice.mjs';
 import { shot } from './shots.mjs';
-import { createRequire } from 'node:module';
 const esc = (x) =>
   String(x ?? '')
     .replaceAll('&', '&amp;')
@@ -23,28 +25,30 @@ const esc = (x) =>
     .replaceAll('"', '&quot;');
 const safeJS = (x) => JSON.stringify(x).replaceAll('<', '\\u003c');
 function buildThree() {
-  const { buildSync } = createRequire(import.meta.url)(
-    vendor('esbuild/lib/main.js'),
-  );
   // Keep licensed Three.js vendor code separate from the seek-driven composition.
   // HyperFrames recognizes UMD library banners. Author code remains independently lintable.
   const source =
     "export {WebGLRenderer,Scene,PerspectiveCamera,LoadingManager,Box3,Vector3,Group,DirectionalLight,HemisphereLight,AnimationMixer,LoopOnce} from 'three';export {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'";
-  const res = buildSync({
-    stdin: { contents: source, resolveDir: vendor('..') },
-    bundle: true,
-    format: 'iife',
-    globalName: 'ThreeBundle',
-    minify: true,
-    write: false,
-  });
+  // With npm lifecycle scripts disabled, esbuild's entry is the JS launcher.
+  // Start it in the filtered environment before it spawns its native binary.
+  const bundle = run(
+    process.execPath,
+    [
+      vendor('esbuild/bin/esbuild'),
+      '--bundle',
+      '--format=iife',
+      '--global-name=ThreeBundle',
+      '--minify',
+    ],
+    { cwd: R, input: source, capture: true },
+  );
   const license = read(vendor('three/LICENSE'));
   const header =
     read(vendor('three/build/three.module.js')).split('*/')[0] + '*/';
   const umd =
     header +
     '\n(function (root, factory) { if(typeof define==="function" && define.amd) define([],factory); else root.StudioThree=factory(); })(this,function(){\n' +
-    res.outputFiles[0].text +
+    bundle +
     '\nreturn ThreeBundle;});';
   write('video/media/three.min.js', umd);
   write('video/media/three-license.txt', license);
@@ -144,6 +148,7 @@ function markup(s) {
 export async function build(o = {}) {
   const { p, design, signature, deps } = project();
   guardGenerated();
+  if (p.scenes.some((s) => s.blender)) blenderPath();
   const plan = voicePlan(p, o);
   const files = await voices(plan, o);
   const timeline = schedule(p, files);

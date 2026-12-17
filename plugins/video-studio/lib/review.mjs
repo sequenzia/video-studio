@@ -1,6 +1,15 @@
 import { basename, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { hf, probe, encode, write, clean, dir, check } from './system.mjs';
+import {
+  hf,
+  probe,
+  encode,
+  write,
+  clean,
+  dir,
+  check,
+  mediaTool,
+} from './system.mjs';
 import { current } from './compose.mjs';
 
 export function frames() {
@@ -24,7 +33,7 @@ function volume(path) {
 }
 function audioSummary(path) {
   const res = spawnSync(
-    'ffmpeg',
+    mediaTool('ffmpeg'),
     [
       '-nostdin',
       '-hide_banner',

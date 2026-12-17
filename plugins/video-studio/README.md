@@ -1,10 +1,33 @@
 # Video Studio
 
-Video Studio brings local video production to Codex on macOS. Select Astra 6.3 in Codex, then start a new thread in any project and choose **Video Studio** from the skills picker. Codex exposes the main skill as `$video-studio:video-studio`. If your current window still shows the old skill list, restart the desktop app and open a new thread.
+Video Studio brings local video production to Codex. Select Astra 6.3 in Codex, then start a new thread in any project and choose **Video Studio** from the skills picker. Codex exposes the main skill as `$video-studio:video-studio`. If your current window still shows the old skill list, restart the desktop app and open a new thread.
 
 [Install from GitHub](../../README.md#install-video-studio) · [Project format](PROJECT.md) · [Editable example](../../examples/between-stations/studio.json)
 
-For your first session, ask Codex to run Video Studio’s setup and doctor check. You can also run `bash plugins/video-studio/bin/setup.sh` from a checkout of this repository. Setup downloads the pinned dependencies into a private runtime outside your projects.
+Install Node.js 22.19 or newer with npm, uv and Google Chrome. For your first session, ask Codex to run Video Studio’s setup and doctor check. From a checkout you can run `node plugins/video-studio/bin/setup.mjs`. The original `bash plugins/video-studio/bin/setup.sh` command still works on macOS. Setup downloads the pinned dependencies into a private runtime outside your projects.
+
+## Windows 11 x64
+
+**Experimental.** Native Windows setup, export and the installed Codex plugin still need verification. Use PowerShell with the prerequisites above plus `ffmpeg.exe` and `ffprobe.exe` on PATH. Choose an FFmpeg build with the libx264 H.264 encoder. Blender is optional. No Bash, WSL, dedicated GPU or paid voice account is required for the editorial example.
+
+Run these commands from the repository root. Stop if a command fails. The setup uses uv to provision Python 3.12 and Windows PowerShell to restrict access to the runtime. The doctor check prints the selected tools and tests a short H.264 encode.
+
+```powershell
+$plugin = (Resolve-Path .\plugins\video-studio).Path
+$VS = Join-Path $plugin 'bin\studio.mjs'
+node (Join-Path $plugin 'bin\setup.mjs')
+node $VS doctor
+node $VS init 'My film' --preset editorial --size hd --fps 30
+Set-Location -LiteralPath 'My film'
+node $VS build
+node $VS check
+node $VS stills
+node $VS render draft
+```
+
+Expect a 6.2-second MP4 in `renders/` and a contact sheet and report in `review/`. Run `node $VS preview` and open the printed local URL. Press Ctrl+C to stop. Check headings and labels with the fonts available on your PC. Use forward slashes in project asset references such as `assets/radio.glb`.
+
+For Blender shots use Cycles with `"device": "cpu"` or omit the device. The two promo projects request Metal. Change every Metal setting in a working copy before building on Windows. The Between stations example already defaults to CPU.
 
 ## First requests
 
@@ -57,7 +80,7 @@ Use `node "$VS" preview` for the foreground local browser editor. Stop it with C
 
 Kokoro runs locally. Try `node "$VS" voices` and `node "$VS" build --provider kokoro --voice am_michael`. Update studio.json to keep a profile for subsequent builds. A voice change will retime voice-driven shots. For a planning-only edit, work on a copy of the source inputs so the current cut remains valid.
 
-For optional paid narration, create a restricted [ElevenLabs key](https://elevenlabs.io/docs/api-reference/authentication) with text-to-speech access and a usage cap. In your own Terminal add it once at the hidden prompt. Keep -w last. Never paste a secret into a project or chat.
+For optional paid narration, create a restricted [ElevenLabs key](https://elevenlabs.io/docs/api-reference/authentication) with text-to-speech access and a usage cap. On Windows supply `ELEVENLABS_API_KEY` only to the calling process using your secret manager. On macOS you can store it in Keychain from your own Terminal at the hidden prompt. Keep -w last. Never paste a secret into a project or chat.
 
 ```bash
 /usr/bin/security add-generic-password -a "$USER" -s video-studio.elevenlabs -T "" -w
@@ -77,9 +100,11 @@ The wrapper disables HyperFrames CLI and ONNX Runtime telemetry and HyperFrames 
 
 ## Runtime and maintenance
 
-The default runtime lives in `~/Library/Application Support/Video Studio/v1`. Set VIDEO_STUDIO_HOME to an absolute, private directory during setup and use to change the location. Override the Blender and Chrome executable paths through VIDEO_STUDIO_BLENDER and VIDEO_STUDIO_BROWSER. Video Studio prefers FFmpeg and FFprobe on PATH, with packaged Apple Silicon fallback binaries. For a current system build use `brew install ffmpeg`. The first Kokoro run downloads about 340 MB of model data. macOS or Codex may request permission for local rendering, the shared runtime or Keychain.
+The default runtime lives in `~/Library/Application Support/Video Studio/v1` on macOS and `%LOCALAPPDATA%\Video Studio\v1` on Windows. To move it, set `VIDEO_STUDIO_HOME` for both setup and use. Choose an absolute, private local directory outside projects. Use a new or empty folder without junctions or symlinks. Setup recognizes an existing installation by its `.video-studio` marker.
 
-Run `node --test plugins/video-studio/tests/*.test.mjs` from the repo root after setup. The paid voice tests use a mock. Work on a checkout when editing the plugin. Keep credentials, caches and project outputs outside version control.
+Override Chrome and Blender with absolute executable paths in `VIDEO_STUDIO_BROWSER` and `VIDEO_STUDIO_BLENDER`. On Windows the CLI checks system and per-user Chrome locations, then PATH. It checks PATH for Blender before searching versioned Blender Foundation folders. Video Studio prefers FFmpeg and FFprobe on PATH, with packaged Apple Silicon fallback binaries. For a current macOS system build use `brew install ffmpeg`. The first Kokoro run downloads about 340 MB of model data. macOS or Codex may request permission for local rendering, the shared runtime or Keychain.
+
+After setup, run `node --test plugins/video-studio/tests/platform.test.mjs plugins/video-studio/tests/workflow.test.mjs` from the repo root. The paid voice tests use a mock. Run `node plugins/video-studio/tests/smoke.mjs` for an editorial draft or add `--kokoro` to test narration, caching and captions with the research preset. Each run leaves the temporary project in place for inspection. Keep credentials, caches and project outputs outside version control.
 
 To uninstall this plugin, run `codex plugin remove video-studio@sequenzia`. If you no longer use any plugin from this marketplace, run `codex plugin marketplace remove sequenzia`. These commands leave the runtime and your projects in place.
 

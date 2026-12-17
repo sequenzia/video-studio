@@ -7,7 +7,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Video Studio",
-        "shortDescription": "Direct and render videos on your Mac",
+        "shortDescription": "Direct and render videos locally",
         "longDescription": "Plan a film, animate motion graphics, render Blender shots, mix voice and music, and inspect the final cut. Local Kokoro narration or explicit ElevenLabs approval. No HeyGen login.",
         "category": "Design",
         "brandColor": "#122CD0",
