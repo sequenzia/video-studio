@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "title": "Video Studio  /  Hope",
+  "preset": "commercial",
+  "style": "studio",
+  "size": "wide",
+  "fps": 30,
+  "bpm": 120,
+  "voice": {
+    "provider": "elevenlabs",
+    "voice": "xGUHhh2nTjMT9ipYdJSa",
+    "model": "eleven_v4"
+  },
+  "scenes": [
+    {
+      "id": "play",
+      "timing": "beats",
+      "beats": 4,
+      "layout": "clean",
+      "heading": "What does a beat look like?",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 1
+      },
+      "caption": "What does a beat look like?",
+      "audio": "assets/hope/play.wav"
+    },
+    {
+      "id": "brand",
+      "timing": "beats",
+      "beats": 6,
+      "layout": "clean",
+      "heading": "Video Studio",
+      "caption": "Let's make a launch film with Video Studio.",
+      "audio": "assets/hope/brand.wav"
+    },
+    {
+      "id": "prompt",
+      "timing": "beats",
+      "beats": 8,
+      "layout": "clean",
+      "heading": "Make a launch film for a pocket synth. Cut it to the beat.",
+      "caption": "In Codex, describe what you want to see.",
+      "audio": "assets/hope/prompt.wav"
+    },
+    {
+      "id": "board",
+      "timing": "beats",
+      "beats": 6,
+      "layout": "clean",
+      "heading": "Storyboard",
+      "caption": "Turn that brief into a storyboard.",
+      "audio": "assets/hope/board.wav"
+    },
+    {
+      "id": "orbit",
+      "timing": "beats",
+      "beats": 7,
+      "layout": "clean",
+      "heading": "Blender  /  Camera move",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 61
+      },
+      "caption": "Bring the synth to life in Blender.",
+      "audio": "assets/hope/orbit.wav"
+    },
+    {
+      "id": "pin",
+      "timing": "beats",
+      "beats": 5,
+      "layout": "clean",
+      "heading": "Filter  /  Tracked label",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 166,
+        "anchor": {
+          "object": "Filter",
+          "point": [
+            0,
+            0,
+            0.585
+          ],
+          "label": "Filter"
+        }
+      },
+      "caption": "Pin a label to a moving dial.",
+      "audio": "assets/hope/pin.wav"
+    },
+    {
+      "id": "type",
+      "timing": "beats",
+      "beats": 4,
+      "layout": "clean",
+      "heading": "Kinetic type",
+      "caption": "Set the type in motion.",
+      "audio": "assets/hope/type.wav"
+    },
+    {
+      "id": "voice",
+      "timing": "beats",
+      "beats": 6,
+      "layout": "clean",
+      "heading": "ElevenLabs v4  /  Hope",
+      "caption": "Add a voice. You're hearing mine.",
+      "audio": "assets/hope/voice.wav"
+    },
+    {
+      "id": "cue",
+      "timing": "beats",
+      "beats": 2,
+      "layout": "clean",
+      "heading": "Cue the beat",
+      "caption": "Cue the beat.",
+      "audio": "assets/hope/cue.wav"
+    },
+    {
+      "id": "drop",
+      "timing": "beats",
+      "beats": 4,
+      "layout": "clean",
+      "heading": "Tiny synth.",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 241
+      }
+    },
+    {
+      "id": "fill",
+      "timing": "beats",
+      "beats": 3,
+      "layout": "clean",
+      "heading": "Big sound.",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 301
+      }
+    },
+    {
+      "id": "hero",
+      "timing": "beats",
+      "beats": 5,
+      "layout": "clean",
+      "heading": "PULSE",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 346
+      }
+    },
+    {
+      "id": "edit",
+      "timing": "beats",
+      "beats": 8,
+      "layout": "clean",
+      "heading": "Change the title",
+      "caption": "Want a new title? Reuse the same 3D shot.",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 346,
+        "motionFrames": 75
+      },
+      "audio": "assets/hope/edit.wav"
+    },
+    {
+      "id": "export",
+      "timing": "beats",
+      "beats": 6,
+      "layout": "clean",
+      "heading": "Export locally",
+      "caption": "Render on your Mac. Keep the source files.",
+      "audio": "assets/hope/export.wav"
+    },
+    {
+      "id": "close",
+      "timing": "beats",
+      "beats": 6,
+      "layout": "clean",
+      "heading": "Video Studio for Codex",
+      "caption": "Video Studio for Codex.",
+      "audio": "assets/hope/close.wav"
+    }
+  ],
+  "music": {
+    "file": "assets/voltage.wav",
+    "volume": 0.74
+  }
+}

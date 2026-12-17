@@ -1,0 +1,6 @@
+.env*
+.studio/
+video/
+renders/
+review/
+*.blend1

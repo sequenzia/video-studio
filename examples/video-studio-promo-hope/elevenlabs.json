@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "title": "Video Studio  /  Hope",
+  "preset": "commercial",
+  "style": "studio",
+  "size": "wide",
+  "fps": 30,
+  "bpm": 120,
+  "voice": {
+    "provider": "elevenlabs",
+    "voice": "xGUHhh2nTjMT9ipYdJSa",
+    "model": "eleven_v4"
+  },
+  "scenes": [
+    {
+      "id": "play",
+      "timing": "beats",
+      "beats": 4,
+      "layout": "clean",
+      "heading": "What does a beat look like?",
+      "narration": "What does a beat look like?",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 1
+      }
+    },
+    {
+      "id": "brand",
+      "timing": "beats",
+      "beats": 6,
+      "layout": "clean",
+      "heading": "Video Studio",
+      "narration": "Let's make a launch film with Video Studio."
+    },
+    {
+      "id": "prompt",
+      "timing": "beats",
+      "beats": 8,
+      "layout": "clean",
+      "heading": "Make a launch film for a pocket synth. Cut it to the beat.",
+      "narration": "In Codex, describe what you want to see."
+    },
+    {
+      "id": "board",
+      "timing": "beats",
+      "beats": 6,
+      "layout": "clean",
+      "heading": "Storyboard",
+      "narration": "Turn that brief into a storyboard."
+    },
+    {
+      "id": "orbit",
+      "timing": "beats",
+      "beats": 7,
+      "layout": "clean",
+      "heading": "Blender  /  Camera move",
+      "narration": "Bring the synth to life in Blender.",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 61
+      }
+    },
+    {
+      "id": "pin",
+      "timing": "beats",
+      "beats": 5,
+      "layout": "clean",
+      "heading": "Filter  /  Tracked label",
+      "narration": "Pin a label to a moving dial.",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 166,
+        "anchor": {
+          "object": "Filter",
+          "point": [
+            0,
+            0,
+            0.585
+          ],
+          "label": "Filter"
+        }
+      }
+    },
+    {
+      "id": "type",
+      "timing": "beats",
+      "beats": 4,
+      "layout": "clean",
+      "heading": "Kinetic type",
+      "narration": "Set the type in motion."
+    },
+    {
+      "id": "voice",
+      "timing": "beats",
+      "beats": 6,
+      "layout": "clean",
+      "heading": "ElevenLabs v4  /  Hope",
+      "narration": "Add a voice. You're hearing mine."
+    },
+    {
+      "id": "cue",
+      "timing": "beats",
+      "beats": 2,
+      "layout": "clean",
+      "heading": "Cue the beat",
+      "narration": "Cue the beat."
+    },
+    {
+      "id": "drop",
+      "timing": "beats",
+      "beats": 4,
+      "layout": "clean",
+      "heading": "Tiny synth.",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 241
+      }
+    },
+    {
+      "id": "fill",
+      "timing": "beats",
+      "beats": 3,
+      "layout": "clean",
+      "heading": "Big sound.",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 301
+      }
+    },
+    {
+      "id": "hero",
+      "timing": "beats",
+      "beats": 5,
+      "layout": "clean",
+      "heading": "PULSE",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 346
+      }
+    },
+    {
+      "id": "edit",
+      "timing": "beats",
+      "beats": 8,
+      "layout": "clean",
+      "heading": "Change the title",
+      "narration": "Want a new title? Reuse the same three-D shot.",
+      "caption": "Want a new title? Reuse the same 3D shot.",
+      "blender": {
+        "file": "assets/pulse.blend",
+        "engine": "cycles",
+        "device": "metal",
+        "samples": 10,
+        "first": 346,
+        "motionFrames": 75
+      }
+    },
+    {
+      "id": "export",
+      "timing": "beats",
+      "beats": 6,
+      "layout": "clean",
+      "heading": "Export locally",
+      "narration": "Render on your Mac. Keep the source files."
+    },
+    {
+      "id": "close",
+      "timing": "beats",
+      "beats": 6,
+      "layout": "clean",
+      "heading": "Video Studio for Codex",
+      "narration": "Video Studio for Codex."
+    }
+  ],
+  "music": {
+    "file": "assets/voltage.wav",
+    "volume": 0.74
+  }
+}
