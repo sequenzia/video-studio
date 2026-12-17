@@ -2,7 +2,9 @@
 
 [Video Studio](plugins/video-studio/README.md) is a Codex plugin that turns scripts, footage and 3D scenes into editable videos on your Mac.
 
-[![Three shots from Between stations, a short product film featuring an orange radio](examples/between-stations/frames.jpg)](examples/between-stations/)
+[![Watch Video Studio turn a prompt into a 3D pocket synth ad on YouTube](examples/video-studio-promo-hope/poster.jpg)](https://youtu.be/4yoQ8oDq1EE)
+
+**[Watch the 40-second demo on YouTube](https://youtu.be/4yoQ8oDq1EE)** · [Explore the editable Hope project](examples/video-studio-promo-hope/)
 
 ## Install Video Studio
 
@@ -31,7 +33,9 @@ The CLI installs the plugin. The first setup separately downloads its rendering 
 
 The [Video Studio guide](plugins/video-studio/README.md) covers all eight skills, voice options and the terminal workflow. The [project reference](plugins/video-studio/PROJECT.md) explains shot timing, layout, sound and caching.
 
-## Try the editable example
+## Rebuild Between stations
+
+[![Three shots from Between stations, a short product film featuring an orange radio](examples/between-stations/frames.jpg)](examples/between-stations/)
 
 The [Between stations project](examples/between-stations/) combines Blender, a local Three.js model, a Kokoro voice, an original score and animated titles. It requires Blender. From a checkout of this repository, run the following commands. Skip setup if the runtime is already installed.
 
