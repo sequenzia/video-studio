@@ -1,0 +1,90 @@
+---
+import { ArrowUpRight, ArrowRight, Clapperboard, Layers, SquareTerminal } from '@lucide/astro';
+import { Code } from '@astrojs/starlight/components';
+
+const cards = [
+  {
+    title: 'Your first video', icon: Clapperboard, href: './first-video/',
+    text: 'Make a silent, two-scene film and inspect the exported frames.',
+  },
+  {
+    title: 'Project files', icon: Layers, href: './reference/project/',
+    text: 'See where to edit shots, timing, design, and source media.',
+  },
+  {
+    title: 'CLI reference', icon: SquareTerminal, href: './reference/cli/',
+    text: 'Look up commands and flags for building and rendering locally.',
+  },
+];
+const install = `codex plugin marketplace add sequenzia/video-studio
+codex plugin add video-studio@sequenzia`;
+---
+
+<div class="overview not-content">
+  <section>
+    <h2>Explore the docs</h2>
+    <div class="links">
+      {cards.map(({ title, icon: Icon, href, text }) => (
+        <a href={href}>
+          <span class="symbol"><Icon size={23} stroke-width="1.8" /></span>
+          <ArrowUpRight class="arrow" size={18} />
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section>
+    <div class="row">
+      <h2>Quick install</h2>
+      <a href="./installation/">Full setup guide <ArrowRight size={16} /></a>
+    </div>
+    <Code code={install} lang="bash" frame="none" />
+    <p>Open a new Codex thread and select <strong>Video Studio</strong> from the skills picker.</p>
+  </section>
+</div>
+
+<style>
+  .overview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.2rem; padding-top: 0.6rem; }
+  h2 { font-size: 1.55rem; line-height: 1.3; color: var(--sl-color-white); }
+  .links { display: grid; gap: 1.05rem; grid-template-columns: repeat(3, 1fr); margin-top: 1.1rem; }
+  .links a {
+    padding: 1.35rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.85rem;
+    text-decoration: none;
+    position: relative;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+    box-shadow: 0 2px 3px #13193604;
+  }
+  .links a:hover { border-color: var(--sl-color-accent); box-shadow: 0 4px 14px #1732880d; }
+  .links a:hover .arrow { color: var(--sl-color-text-accent); }
+  .symbol {
+    display: grid;
+    place-items: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    border-radius: 0.7rem;
+    color: var(--sl-color-text-accent);
+    background: var(--sl-color-accent-low);
+  }
+  .links a:nth-child(2) .symbol { color: #7841da; background: #f2edff; }
+  .links a:nth-child(3) .symbol { color: #007b79; background: #e1f8f5; }
+  :global([data-theme='dark']) .links a:nth-child(2) .symbol { color: #c89aff; background: #352653; }
+  :global([data-theme='dark']) .links a:nth-child(3) .symbol { color: #68e8dc; background: #113d41; }
+  .arrow { position: absolute; right: 1.2rem; top: 1.35rem; color: var(--sl-color-gray-4); }
+  h3 { margin: 0.95rem 0 0; color: var(--sl-color-white); font-size: 1.14rem; line-height: 1.3; letter-spacing: -0.025em; }
+  p { margin-block-start: 0.45rem; color: var(--sl-color-gray-3); font-size: 0.925rem; line-height: 1.55; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .row a { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; font-weight: 550; text-decoration: none; color: var(--sl-color-text-accent); }
+  .row a:hover { text-decoration: underline; }
+  .overview :global(.expressive-code .copy button) { opacity: 0.85; }
+  .overview :global(.expressive-code pre) { padding-inline-end: 2.3rem; }
+  section > p { margin-top: 1rem; }
+  @media (max-width: 68rem) {
+    .links { grid-template-columns: 1fr; }
+    .links a { padding-block: 1rem; padding-inline: 5rem 3rem; }
+    .symbol { position: absolute; left: 1.25rem; }
+    h3 { margin: 0; }
+  }
+</style>

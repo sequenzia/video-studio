@@ -1,0 +1,64 @@
+---
+import presets from '../../../plugins/video-studio/presets/formats.json';
+import styles from '../../../plugins/video-studio/presets/styles.json';
+
+declare const STUDIO_SIZES: Record<string, [number, number]>;
+
+interface Props {
+  table: 'formats' | 'styles' | 'sizes';
+}
+const { table } = Astro.props;
+---
+
+{table === 'formats' && (
+  <table>
+    <thead><tr><th>Preset</th><th>Sample film</th><th>Style</th><th>Size</th><th>BPM</th></tr></thead>
+    <tbody>
+      {Object.entries(presets).map(([id, p]) => (
+        <tr><td><code>{id}</code></td><td>{p.title}</td><td>{p.style}</td><td>{p.size}</td><td>{p.bpm}</td></tr>
+      ))}
+    </tbody>
+  </table>
+)}
+{table === 'styles' && (
+  <table>
+    <thead><tr><th>Style</th><th>Palette</th><th>Type</th><th>Tone</th></tr></thead>
+    <tbody>
+      {Object.entries(styles).map(([id, s]) => (
+        <tr>
+          <td><code>{id}</code></td>
+          <td>
+            {[s.background, s.ink, s.accent].map(color => (
+              <span style={{background: color}} title={color}><span class="sr-only">{color}</span></span>
+            ))}
+          </td>
+          <td>{s.font}</td>
+          <td>{s.tone}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}
+{table === 'sizes' && (
+  <table>
+    <thead><tr><th>Size</th><th>Width × height in pixels</th></tr></thead>
+    <tbody>
+      {Object.entries(STUDIO_SIZES).map(([id, size]) => (
+        <tr><td><code>{id}</code></td><td>{size.join(' × ')}</td></tr>
+      ))}
+    </tbody>
+  </table>
+)}
+
+<style>
+  td { white-space: nowrap; }
+  td > span {
+    display: inline-block;
+    height: 1.15rem;
+    width: 1.15rem;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 0.2rem;
+  }
+</style>

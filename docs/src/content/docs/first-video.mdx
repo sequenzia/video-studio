@@ -1,0 +1,71 @@
+---
+title: Your first video
+description: Build After hours, a 6.2-second silent film, check its two scenes, and revise the closing title.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Make **After hours**, a silent film with two animated titles. The editorial starter uses built-in graphics, so you need no source footage, Blender installation, or voice account.
+
+![Six frames from the draft show the orbit beside After hours and waves beside Who owns the night?](../../assets/after-hours.jpg)
+
+## Create the draft
+
+After [installation](../installation/), choose one way to run the same project.
+
+<Tabs>
+<TabItem label="Codex">
+
+Select **Video Studio** and paste this request into a new thread.
+
+> Use $video-studio:video-studio to create a new project named after-hours. Keep the editorial preset’s two scenes unchanged. Use HD at 30 fps with no audio. Make the storyboard, plan, build, check, and capture stills. Render a local draft and inspect the exported frames. Show me the MP4 path and review report.
+
+</TabItem>
+<TabItem label="Terminal">
+
+[Set the CLI path](../reference/cli/#set-the-cli-path) and move to a writable parent directory. The folder `after-hours` must be new. Run each command in order and stop if one fails.
+
+```bash
+node "$VS" init after-hours --preset editorial --size hd --fps 30
+cd after-hours
+node "$VS" board
+node "$VS" plan
+node "$VS" build
+node "$VS" check
+node "$VS" stills
+node "$VS" render draft
+```
+
+The commands also work in PowerShell once you set `$VS` there. The voice plan should report `none` and zero requests.
+
+</TabItem>
+</Tabs>
+
+## Check the cut
+
+Open the latest `draft-*.mp4` in `renders/`. At 1280 × 720 and 30 fps, you should see **186 frames in 6.2 seconds**. The first scene shows an orbit. At 3.2 seconds, waves replace it and the closing question appears.
+
+| Open this file | What to check |
+| --- | --- |
+| `review/board.md` | The shots are ordered `open`, then `close`. |
+| `review/timeline.json` | The second shot starts at frame 96, counting from zero. |
+| `review/run-…/sheet.jpg` | Both titles are readable in the encoded movie. |
+| `review/run-…/report.json` | The frame count matches, `audio` is false, and `issues` is empty. |
+
+The contact sheet samples the MP4. Play through the cut to judge pacing and check for flashes that fall between samples.
+
+## Change the last line
+
+Ask Codex to change the closing question to “Who stays up late?” and make a second draft. To do it by hand, open `studio.json` and replace the `heading` value in the `close` scene. Save and run the following commands inside `after-hours`.
+
+```bash
+node "$VS" board
+node "$VS" build
+node "$VS" check
+node "$VS" stills
+node "$VS" render draft
+```
+
+Compare the two MP4s in `renders/`. Each export has a unique filename. The title should change while the duration stays the same.
+
+Ready to change the look? Try [animating the title](../guides/motion/) or [cutting to a beat](../guides/storyboarding/#cut-to-a-beat).

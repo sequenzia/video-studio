@@ -1,0 +1,75 @@
+---
+title: Installation
+description: Register the Codex plugin, install the local runtime, and verify Chrome, FFmpeg, and Kokoro on macOS or Windows.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Video Studio has two parts. The **Codex plugin** helps you plan and edit a film. The **local runtime** builds the timeline, generates speech, and exports video. You can start writing a script before installing the runtime.
+
+## Requirements
+
+For local production, install [Node.js](https://nodejs.org/) 22.19 or newer with npm, [uv](https://docs.astral.sh/uv/), and [Google Chrome](https://www.google.com/chrome/). Add [Blender](https://www.blender.org/download/) only for `.blend` shots.
+
+- **Apple Silicon macOS** is the tested setup. Video Studio looks for FFmpeg and FFprobe on your `PATH` and includes fallback binaries for Apple Silicon.
+- **Windows 11 x64** is experimental. Use PowerShell and put both `ffmpeg.exe` with the libx264 encoder and `ffprobe.exe` on `PATH`. Native Windows rendering and installation in a fresh Codex thread still need verification.
+
+## Install in Codex
+
+Use a Codex CLI that supports `codex plugin`. Run these commands once in a terminal.
+
+```bash
+codex plugin marketplace add sequenzia/video-studio
+codex plugin add video-studio@sequenzia
+```
+
+Open a **new thread** in Codex. Choose **Video Studio** in the skills picker and send this request.
+
+> Use $video-studio:video-studio to set up the local runtime and run doctor. Tell me which tools are ready and flag anything missing.
+
+Setup downloads the pinned rendering dependencies, including HyperFrames, Three.js, and the Kokoro libraries. The first synthesized Kokoro line downloads about 340 MB of additional model data.
+
+When the check passes, continue to [your first video](../first-video/). If the skill is missing, [check registration](../reference/troubleshooting/#the-skill-is-missing).
+
+## Set up a checkout
+
+Skip this section if you're working through the installed skill. For terminal use, clone the [repository](https://github.com/sequenzia/video-studio), then run the commands below from its root.
+
+<Tabs>
+<TabItem label="macOS">
+
+```bash
+VS="$PWD/plugins/video-studio/bin/studio.mjs"
+node plugins/video-studio/bin/setup.mjs
+node "$VS" doctor
+```
+
+</TabItem>
+<TabItem label="Windows PowerShell">
+
+```powershell
+$plugin = (Resolve-Path .\plugins\video-studio).Path
+$VS = Join-Path $plugin 'bin\studio.mjs'
+node (Join-Path $plugin 'bin\setup.mjs')
+node $VS doctor
+```
+
+</TabItem>
+</Tabs>
+
+Keep the same terminal open. `VS` points to the CLI even when you change directories. In a new session, [set the path again](../reference/cli/#set-the-cli-path) without repeating setup.
+
+Look for `H.264 (libx264) ready`, a Chrome path, a HyperFrames version, and `Kokoro ready`. A missing Blender installation is fine for the editorial starter. Stop and [resolve any failed checks](../reference/troubleshooting/) before continuing.
+
+## Runtime location
+
+| Platform | Default directory |
+| --- | --- |
+| macOS | `~/Library/Application Support/Video Studio/v1` |
+| Windows | `%LOCALAPPDATA%\Video Studio\v1` |
+
+To choose another location, set `VIDEO_STUDIO_HOME` for setup **and** subsequent commands. Use a new or empty private directory with an absolute path outside the project. Avoid symlinks and junctions. Setup recognizes an existing runtime by its `.video-studio` marker.
+
+## Uninstall
+
+Run `codex plugin remove video-studio@sequenzia`. If you no longer use any plugins from this marketplace, you can also run `codex plugin marketplace remove sequenzia`. Both commands leave your runtime and film projects in place.

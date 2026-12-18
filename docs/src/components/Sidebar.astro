@@ -1,0 +1,89 @@
+---
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import SidebarRestorePoint from '@astrojs/starlight/components/SidebarRestorePoint.astro';
+import {
+  AudioLines, BookOpen, Box, ChevronDown, Clapperboard, Download, FileBraces,
+  Film, GalleryHorizontal, House, Layers, MonitorPlay, Palette, Sparkles,
+  SquareTerminal, Wrench,
+} from '@lucide/astro';
+
+const icons: Record<string, typeof House> = {
+  '/': House,
+  '/installation/': Download,
+  '/first-video/': Clapperboard,
+  '/codex/': Sparkles,
+  '/guides/storyboarding/': GalleryHorizontal,
+  '/guides/motion/': Layers,
+  '/guides/3d/': Box,
+  '/guides/audio/': AudioLines,
+  '/guides/rendering/': MonitorPlay,
+  '/reference/cli/': SquareTerminal,
+  '/reference/project/': FileBraces,
+  '/reference/presets/': Palette,
+  '/reference/troubleshooting/': Wrench,
+  '/examples/between-stations/': Film,
+  '/examples/pulse/': Film,
+};
+---
+
+<SidebarPersister>
+  {Astro.locals.starlightRoute.sidebar.map(group => group.type === 'group' && (
+    <details open>
+      <summary>
+        {group.label}
+        <ChevronDown size={15} aria-hidden="true" />
+      </summary>
+      <SidebarRestorePoint />
+      {group.entries.map(entry => {
+        if (entry.type !== 'link') return null;
+        const path = '/' + entry.href.slice(import.meta.env.BASE_URL.length);
+        const Icon = icons[path] ?? BookOpen;
+        return (
+          <a href={entry.href} aria-current={entry.isCurrent ? 'page' : undefined}>
+            <Icon size={17} stroke-width="1.75" aria-hidden="true" />
+            {entry.label}
+          </a>
+        );
+      })}
+    </details>
+  ))}
+</SidebarPersister>
+
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
+
+<style>
+  details + details { margin-block-start: 1rem; }
+  summary, a {
+    display: flex;
+    align-items: center;
+    padding: 0.49rem 0.8rem;
+    gap: 0.75rem;
+    line-height: 1.4;
+    font-size: 0.9rem;
+    letter-spacing: -0.012em;
+    cursor: pointer;
+  }
+  summary {
+    color: var(--sl-color-white);
+    font-weight: 670;
+    justify-content: space-between;
+    margin-bottom: 0.18rem;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { color: var(--sl-color-gray-3); }
+  details:not([open]) summary :global(svg) { transform: rotate(-90deg); }
+  a {
+    color: var(--sl-color-gray-3);
+    font-weight: 460;
+    text-decoration: none;
+    border-radius: 7px;
+  }
+  a:hover { color: var(--sl-color-white); background: var(--surface); }
+  a[aria-current] {
+    color: var(--sl-color-text-accent);
+    background: var(--sl-color-accent-low);
+    font-weight: 610;
+  }
+</style>

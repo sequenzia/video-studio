@@ -4,7 +4,7 @@
 
 [![Watch Video Studio turn a prompt into a 3D pocket synth ad on YouTube](examples/video-studio-promo/poster.jpg)](https://youtu.be/4yoQ8oDq1EE)
 
-**[Watch the 40-second demo on YouTube](https://youtu.be/4yoQ8oDq1EE)** · [Explore the editable project](examples/video-studio-promo/)
+**[Watch the 40-second demo on YouTube](https://youtu.be/4yoQ8oDq1EE)** · [Explore the editable project](examples/video-studio-promo/) · [Browse the documentation](https://sequenzia.github.io/video-studio/)
 
 ## Install Video Studio
 

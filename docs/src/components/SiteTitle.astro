@@ -1,0 +1,33 @@
+---
+const { siteTitleHref, siteTitle } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} translate="no">
+  <img src={siteTitleHref + 'mark.svg'} alt="" width="35" height="35" />
+  {siteTitle}
+  <span>Docs</span>
+</a>
+
+<style>
+  a {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    font: 800 1.25rem/1 var(--display);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--sl-color-white);
+  }
+  span {
+    font: 550 0.8rem/1 var(--sl-font);
+    letter-spacing: -0.01em;
+    color: var(--sl-color-gray-3);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0.25rem 0.4rem;
+  }
+  @media (max-width: 23rem) {
+    span { display: none; }
+  }
+</style>

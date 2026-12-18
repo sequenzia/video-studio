@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<title>Video Studio — Echo in Cobalt</title>
+<defs>
+<linearGradient id="vsEchoCobaltd01" x1=".22" y1="0" x2=".78" y2="1">
+<stop offset="0" stop-color="#496FFF"/>
+<stop offset="1" stop-color="#122CD0"/>
+</linearGradient>
+<linearGradient id="vsEchoCobaltv32" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0BCAFF"/>
+<stop offset="1" stop-color="#081963"/>
+</linearGradient>
+<linearGradient id="vsEchoCobaltv43" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#66F1FE"/>
+<stop offset="1" stop-color="#0BCAFF"/>
+</linearGradient>
+<linearGradient id="vsEchoCobaltd65" x1=".22" y1="0" x2=".78" y2="1">
+<stop offset="0" stop-color="#F6FBFF"/>
+<stop offset="1" stop-color="#B5FFFF"/>
+</linearGradient>
+</defs>
+<rect width="96" height="96" rx="23" fill="url(#vsEchoCobaltd01)"/>
+<path fill="url(#vsEchoCobaltv32)" transform="rotate(-22 41.5 45.5)" fill-rule="evenodd" d="M17 29Q17 23 23 23H60Q66 23 66 29V62Q66 68 60 68H23Q17 68 17 62Z"/>
+<path fill="url(#vsEchoCobaltv43)" transform="rotate(-10 48.5 47.5)" fill-rule="evenodd" d="M23 30Q23 23 30 23H67Q74 23 74 30V65Q74 72 67 72H30Q23 72 23 65Z"/>
+<path fill="url(#vsEchoCobaltd65)" fill-rule="evenodd" d="M29 36Q29 29 36 29H73Q80 29 80 36V68Q80 75 73 75H36Q29 75 29 68Z"/>
+<path fill="#122CD0" fill-rule="evenodd" d="M47 41Q47 39 49 40L66 50.5Q68.5 52 66 53.5L49 64Q47 65 47 63Z"/>
+</svg>

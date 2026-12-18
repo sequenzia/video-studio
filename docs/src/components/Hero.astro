@@ -1,0 +1,136 @@
+---
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+import { ArrowRight, Play } from '@lucide/astro';
+import pulse from '../assets/pulse.webp';
+import plugin from '../../../plugins/video-studio/plugin.json';
+
+const { entry } = Astro.locals.starlightRoute;
+---
+
+{entry.id !== '' ? <DefaultHero /> : (
+  <section class="cover">
+    <svg class="waves" viewBox="0 0 1000 340" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="signal">
+          <stop stop-color="#2d68ff" stop-opacity="0" />
+          <stop offset=".28" stop-color="#4c87ff" />
+          <stop offset=".58" stop-color="#5afaff" />
+          <stop offset=".8" stop-color="#479aff" />
+          <stop offset="1" stop-color="#62faff" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#signal)" stroke-width="0.85">
+        {Array.from({ length: 32 }, (_, i) => (
+          <path d={`M230 ${417-i*2} C425 ${414-i*5} 445 ${157+i*5} 615 ${241+i*2.8} S830 ${384-i*5} 1030 ${178-i*3}`} />
+        ))}
+        {Array.from({ length: 29 }, (_, i) => (
+          <path opacity=".72" d={`M320 ${-60+i*4} C505 ${-90+i*6} 540 ${160-i*6} 730 ${22-i*2.1} S946 ${115+i*5} 1090 ${32-i*4}`} />
+        ))}
+      </g>
+    </svg>
+    <img src={pulse.src} width={pulse.width} height={pulse.height} alt="PULSE pocket synthesizer from the Video Studio demo" fetchpriority="high" />
+    <div class="intro">
+      <div class="eyebrow">Codex plugin <span>v{plugin.version}</span></div>
+      <h1 id="_top" data-page-title>Video Studio</h1>
+      <p>{entry.data.hero?.tagline}</p>
+      <div class="actions">
+        <a class="start" href="./installation/">Get started <ArrowRight size={18} /></a>
+        <a class="watch" href="https://youtu.be/4yoQ8oDq1EE">
+          <Play fill="currentColor" size={15} /> Watch demo
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .cover {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1rem;
+    color: white;
+    background: radial-gradient(ellipse 66% 104% at 77% 50%, #244eff, #0e2eae 50%, #08175b 82%, #081344);
+    container-type: inline-size;
+  }
+  .intro { padding: clamp(2rem, 4.5cqw, 3.5rem); }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font: 650 0.78rem/1.3 var(--sl-font-system-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #7df5ff;
+  }
+  .eyebrow span {
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    color: #c0ceff;
+    border-left: 1px solid #8aaeff88;
+    padding-left: 0.8rem;
+  }
+  h1 {
+    margin: 0.85rem 0 1rem;
+    color: white;
+    font-size: clamp(2.5rem, 6.6cqw, 4.5rem);
+    line-height: 1.07;
+    letter-spacing: -0.055em;
+  }
+  p {
+    max-width: min(48%, 25rem);
+    font-size: clamp(1rem, 1.85cqw, 1.18rem);
+    color: #e3ebff;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .waves, img { position: absolute; pointer-events: none; z-index: -1; }
+  .waves { inset: 0; width: 100%; height: 100%; }
+  img {
+    width: 74%;
+    height: auto;
+    max-width: none;
+    right: 1.8%;
+    top: 50%;
+    transform: translateY(-54%);
+    filter: drop-shadow(0 1.3rem 1.25rem #03092999);
+  }
+  .actions { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 630;
+    font-size: 0.94rem;
+    line-height: 1.4;
+    padding: 0.74rem 1.15rem;
+    border-radius: 0.55rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background 140ms ease;
+  }
+  .start { color: #0b1a53; background: white; }
+  .watch { color: white; background: #ffffff10; border-color: #d4e3ff66; }
+  .start:hover { background: #dafbff; }
+  .watch:hover { background: #ffffff2e; }
+  a:focus-visible { outline-color: #7df5ff; }
+  @container (max-width: 46rem) {
+    .actions { gap: 0.5rem; margin-top: 1.25rem; }
+    a { padding: 0.7rem 0.8rem; gap: 0.4rem; font-size: 0.875rem; }
+  }
+  @container (max-width: 39rem) {
+    .intro { padding: 1.8rem 1.25rem 52cqw; text-align: center; }
+    .eyebrow, .actions { justify-content: center; }
+    h1 { font-size: clamp(2.1rem, 11cqw, 3rem); }
+    p { max-width: 25rem; margin-inline: auto; text-wrap: balance; }
+    .cover img { width: 116%; top: auto; bottom: -4cqw; right: 50%; transform: translateX(33%); }
+    .waves {
+      width: 180%;
+      height: 52cqw;
+      inset: auto 0 0 auto;
+      mask-image: linear-gradient(transparent, black 18%);
+    }
+  }
+</style>

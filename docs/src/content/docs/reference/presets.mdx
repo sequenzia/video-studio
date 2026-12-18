@@ -1,0 +1,32 @@
+---
+title: Presets and styles
+sidebar:
+  label: Presets & styles
+description: Compare the 15 starter projects, six palettes, and six output sizes built into Video Studio.
+---
+
+import Presets from '../../../components/Presets.astro';
+
+A preset seeds the example scenes, style, size, and brief when you run `init`. Choose one close to your intended cut, then replace its sample content. Changing `preset` in an existing project leaves the shots in place.
+
+```bash
+node "$VS" init night-signal --preset music --style cinema --size vertical --fps 30
+```
+
+## Starter projects
+
+<Presets table="formats" />
+
+A voice-timed starter can trigger the first Kokoro download on build. The `model` starter includes a GLB, while `product` requires Blender. The `music` starter sets a tempo. Supply the actual soundtrack in [the music field](../../guides/audio/#mix-music-and-effects).
+
+## Styles
+
+<Presets table="styles" />
+
+The swatches show the background, text, and accent in that order. A custom template controls how it uses these values. Check line breaks on the machine that will render the film, especially if the named font is unavailable.
+
+## Frame sizes
+
+<Presets table="sizes" />
+
+Set `--fps` independently to 24, 25, 30, 50, or 60. After changing size or frame rate in an existing film, rebuild and inspect the title layout, cuts, and 3D shots again.

@@ -54,7 +54,7 @@ For a distinctive result, share the audience, desired effect, length, shape, sty
 | Audio Production | Local Kokoro, recorded audio, music, effects, opt-in ElevenLabs and scene captions |
 | Video Review | Decoded stills, duration, streams, audio levels and optional authorized model review |
 
-The 15 starters include editorial, documentary, cinematic, research, educational, explainer, product, commercial, software, social, art, music, narrative, data and a GLB model study. They share a customizable visual system. Six palettes and typography choices can be mixed with five frame sizes. Each starter is an editable starting point for the director. See [project fields and template guidance](PROJECT.md).
+The 15 starters include editorial, documentary, cinematic, research, educational, explainer, product, commercial, software, social, art, music, narrative, data and a GLB model study. Each starter is editable. Choose from six styles and six frame sizes, from HD to UHD. See [project fields and template guidance](PROJECT.md).
 
 ## Optional terminal workflow
 
